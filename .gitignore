@@ -1,0 +1,44 @@
+node_modules/
+dist/
+release/
+build/
+coverage/
+*.tsbuildinfo
+
+# 本地日志、截图和验收产物
+*.log
+.artifacts/
+*.dmp
+*.zip
+
+# 编辑器和操作系统文件
+*.user
+.vs/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+Desktop.ini
+.codex/
+.agents/
+
+# 环境变量、证书和私钥
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.pfx
+*.p12
+
+# 运行时仓库、数据库与迁移暂存，绝不能提交
+BackupRepository/
+**/BackupRepository/
+.album-backup/
+**/.album-backup/
+*.sqlite
+*.sqlite-wal
+*.sqlite-shm
+*.partial
+.BackupRepository.migrating-*/
+migration-state.json

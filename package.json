@@ -1,0 +1,43 @@
+{
+  "name": "local-album-backup",
+  "version": "1.1.0",
+  "private": true,
+  "description": "通过 Windows WPD 备份安卓手机相册的本地化桌面应用",
+  "author": "ecLieKing",
+  "license": "MIT",
+  "type": "commonjs",
+  "main": "dist/main/main/main.js",
+  "scripts": {
+    "bootstrap": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/install-dependencies.ps1",
+    "build:assets": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-assets.ps1",
+    "build:native": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/build-native.ps1",
+    "build:ui": "tsc -p tsconfig.main.json && vite build",
+    "build": "npm run build:assets && npm run build:native && npm run build:ui",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.main.json --noEmit && tsc -p tsconfig.renderer.json --noEmit",
+    "package": "powershell -NoProfile -ExecutionPolicy Bypass -File scripts/package-portable.ps1"
+  },
+  "dependencies": {
+    "react": "19.2.7",
+    "react-dom": "19.2.7"
+  },
+  "devDependencies": {
+    "@electron/packager": "20.0.3",
+    "@testing-library/jest-dom": "6.9.1",
+    "@testing-library/react": "16.3.2",
+    "@types/node": "26.1.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "6.0.3",
+    "electron": "43.1.1",
+    "jsdom": "29.1.1",
+    "typescript": "7.0.2",
+    "vite": "8.1.5",
+    "vitest": "4.1.10"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  }
+}
